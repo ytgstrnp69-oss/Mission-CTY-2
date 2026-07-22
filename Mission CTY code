@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CTY Mission</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#05070d;
+    color:#00ff99;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    background-image:
+        radial-gradient(circle at top,#123,#05070d 60%);
+}
+
+.card{
+    width:90%;
+    max-width:500px;
+    background:#10151f;
+    border:2px solid #00ff99;
+    border-radius:20px;
+    padding:35px;
+    text-align:center;
+    box-shadow:0 0 30px rgba(0,255,153,.25);
+}
+
+h1{
+    font-size:34px;
+    margin-bottom:10px;
+}
+
+h2{
+    color:white;
+    margin-bottom:30px;
+}
+
+p{
+    color:#cfcfcf;
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    font-size:18px;
+    text-align:center;
+    margin-bottom:20px;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    background:#00ff99;
+    color:black;
+    font-weight:bold;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:18px;
+    transition:.2s;
+}
+
+button:hover{
+    transform:scale(1.03);
+}
+
+#result{
+    margin-top:25px;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.success{
+    color:#00ff66;
+}
+
+.fail{
+    color:#ff4d4d;
+}
+
+.hidden{
+    display:none;
+}
+</style>
+
+</head>
+<body>
+
+<div class="card">
+
+<h1>🕵️ SECRET MISSION</h1>
+<h2>Operation CTY</h2>
+
+<p>
+Agent, enter the secret code you discovered to complete your mission.
+</p>
+
+<input
+id="word"
+type="text"
+placeholder="Enter Secret Code">
+
+<button onclick="checkWord()">
+SUBMIT
+</button>
+
+<div id="result" class="hidden"></div>
+
+</div>
+
+<script>
+
+const SECRET_WORD = "eagle";   // Change this
+
+function checkWord(){
+
+const input=document
+.getElementById("word")
+.value
+.trim()
+.toLowerCase();
+
+const result=document.getElementById("result");
+
+if(input===SECRET_WORD.toLowerCase()){
+
+result.className="success";
+result.innerHTML="✅ MISSION SUCCESSFUL<br><br>Access Granted.";
+
+}else{
+
+result.className="fail";
+result.innerHTML="❌ MISSION FAILED<br><br>Incorrect Code.";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
